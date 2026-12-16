@@ -1,0 +1,15 @@
+{
+  "name": "signbento",
+  "description": "Official SignBento plugin marketplace for Claude Code — document signing, agreement tracking, and template workflows via SignBento MCP.",
+  "owner": {
+    "name": "Instadyn LLC",
+    "email": "support@instadyn.com"
+  },
+  "plugins": [
+    {
+      "name": "signbento",
+      "source": "./plugins/signbento",
+      "description": "Prepare documents for signature, track who has signed, and instantiate starter or saved templates with SignBento. You review, approve, and send in SignBento."
+    }
+  ]
+}

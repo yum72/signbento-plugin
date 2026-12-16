@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "signbento": {
+      "type": "http",
+      "url": "https://mcp.signbento.com/mcp"
+    }
+  }
+}

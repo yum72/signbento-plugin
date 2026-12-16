@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.signbento/signbento",
+  "title": "SignBento",
+  "description": "Prepare documents for signature, track signers, and manage agreements with human approval.",
+  "version": "1.0.0",
+  "websiteUrl": "https://signbento.com/connect/mcp",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.signbento.com/mcp"
+    }
+  ]
+}
