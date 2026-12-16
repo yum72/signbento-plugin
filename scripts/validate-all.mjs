@@ -161,6 +161,13 @@ if (codexMarket) {
     if (targetPluginJson) {
       check(entry.name === targetPluginJson.name, `Codex marketplace name "${entry.name}" !== target plugin.json name "${targetPluginJson.name}"`)
     }
+    const targetMcpJson = readJson(join(srcPath, 'mcp.json'))
+    if (targetMcpJson) {
+      check(typeof targetMcpJson.$schema === 'string' && targetMcpJson.$schema.includes('mcp.schema.json'), `Codex marketplace mcp.json must declare $schema (${entry.name})`)
+      const codexSrv = targetMcpJson.mcpServers?.signbento
+      check(codexSrv && codexSrv.type === 'streamable-http' && codexSrv.url === 'https://mcp.signbento.com/mcp/openai', `Codex marketplace mcp.json must target https://mcp.signbento.com/mcp/openai via streamable-http (${entry.name})`)
+      check(!('extensions' in (codexSrv ?? {})), `Codex CLI plugin loader rejects unknown "extensions" key inside ${srcPath}/mcp.json`)
+    }
   }
 }
 
@@ -216,17 +223,21 @@ function listSkills(baseRel) {
 
 const claudeSkills = listSkills('plugins/signbento')
 const openaiSkills = listSkills('plugins/signbento-openai')
+const codexSkills = listSkills('plugins/signbento-codex')
 check(claudeSkills.length >= 1, 'no skills found in plugins/signbento/skills')
 check(JSON.stringify(claudeSkills) === JSON.stringify(openaiSkills), `skills mismatch: claude=${claudeSkills.join(',')} vs openai=${openaiSkills.join(',')}`)
+check(JSON.stringify(claudeSkills) === JSON.stringify(codexSkills), `skills mismatch: claude=${claudeSkills.join(',')} vs codex=${codexSkills.join(',')}`)
 for (const skillName of claudeSkills) {
   check(/^[a-z0-9]+(-[a-z0-9]+)*$/.test(skillName), `skill folder not kebab-case: ${skillName}`)
   const aPath = join(repoRoot, 'plugins/signbento/skills', skillName, 'SKILL.md')
   const bPath = join(repoRoot, 'plugins/signbento-openai/skills', skillName, 'SKILL.md')
-  check(existsSync(aPath) && existsSync(bPath), `missing SKILL.md for ${skillName}`)
-  if (existsSync(aPath) && existsSync(bPath)) {
+  const cPath = join(repoRoot, 'plugins/signbento-codex/skills', skillName, 'SKILL.md')
+  check(existsSync(aPath) && existsSync(bPath) && existsSync(cPath), `missing SKILL.md for ${skillName}`)
+  if (existsSync(aPath) && existsSync(bPath) && existsSync(cPath)) {
     const a = readFileSync(aPath, 'utf8')
     const b = readFileSync(bPath, 'utf8')
-    check(a === b, `skill content drifted between Claude and OpenAI copies: ${skillName}`)
+    const c = readFileSync(cPath, 'utf8')
+    check(a === b && a === c, `skill content drifted across Claude/OpenAI/Codex copies: ${skillName}`)
     const fm = parseFrontmatter(a, `${skillName}/SKILL.md`)
     if (fm) {
       check(fm.name === skillName, `${skillName}/SKILL.md frontmatter name mismatch`)

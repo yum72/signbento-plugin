@@ -38,7 +38,7 @@ This playbook covers all **four** distribution channels for SignBento so users d
 ### Phase D — Submit to OpenAI (ChatGPT + Codex universal directory)
 1. Start **INSTADYN LLC** business verification early at `https://platform.openai.com/settings/organization/general` (non-EU global residency project).
 2. Record walkthrough video on ChatGPT & Codex, add `review.demo_recording_url` to `plugins/signbento-openai/plugin.json`, rebuild `dist/signbento-openai-plugin.zip`.
-3. Follow [submission/openai-plugin-kit.md](submission/openai-plugin-kit.md) to upload ZIP, set `OPENAI_APPS_CHALLENGE` secret on `signbento-api-production`, run tool scan (48 tools), attach justifications from [submission/openai-annotation-justifications.md](submission/openai-annotation-justifications.md), enter reviewer credentials in the portal, and submit.
+3. Follow [submission/openai-plugin-kit.md](submission/openai-plugin-kit.md) to upload ZIP, set `OPENAI_APPS_CHALLENGE` secret on `signbento-api-production`, run tool scan (47 tools), attach justifications from [submission/openai-annotation-justifications.md](submission/openai-annotation-justifications.md), enter reviewer credentials in the portal, and submit.
 
 ### Phase E — Publish to Official MCP Registry
 1. Follow [registry/README.md](registry/README.md) to publish `registry/server.json` via `mcp-publisher`.

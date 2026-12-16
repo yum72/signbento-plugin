@@ -8,7 +8,7 @@
       "name": "signbento",
       "source": {
         "source": "local",
-        "path": "./plugins/signbento-openai"
+        "path": "./plugins/signbento-codex"
       },
       "policy": {
         "installation": "AVAILABLE",

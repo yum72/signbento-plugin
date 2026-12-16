@@ -1,0 +1,101 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "signbento",
+  "version": "1.0.0",
+  "description": "Prepare documents for signature and check who has signed, from your assistant. You approve and send in SignBento.",
+  "author": {
+    "name": "INSTADYN LLC",
+    "email": "support@instadyn.com",
+    "url": "https://signbento.com"
+  },
+  "homepage": "https://signbento.com/connect/mcp",
+  "license": "MIT",
+  "keywords": ["signature", "e-sign", "documents", "agreements"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "SignBento",
+        "shortDescription": "Prepare documents for signing",
+        "longDescription": "SignBento is a document-signing app. With this plugin you can ask your assistant to prepare a PDF for signature, with its signers and fields, start from starter or saved templates, and check which agreements are waiting and who still has to sign.\n\nThe assistant only prepares. You open the review in SignBento, check the document and fields, approve it and send it yourself. The plugin can't sign for anyone, and nothing goes out until you send it.\n\nIt's for people who send agreements themselves, such as freelancers and small businesses. You need a SignBento account for anything beyond general questions. Purchases and plan changes aren't available here.",
+        "developerName": "INSTADYN LLC",
+        "category": "Productivity",
+        "capabilities": [
+          "Prepare a document for signature",
+          "List agreements and their status",
+          "See who still has to sign"
+        ],
+        "websiteURL": "https://signbento.com/connect/mcp",
+        "supportURL": "https://signbento.com/support",
+        "privacyPolicyURL": "https://signbento.com/privacy",
+        "termsOfServiceURL": "https://signbento.com/terms",
+        "defaultPrompt": [
+          "Prepare this PDF for signature.",
+          "Which of my agreements are waiting on someone?",
+          "Who still has to sign my latest agreement?"
+        ],
+        "brandColor": "#0A60CF",
+        "brandColorDark": "#6AA5FF",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Explain the product without an account",
+              "prompt": "What can SignBento do?",
+              "tools_triggered": "signbento_product_overview",
+              "expected_behavior": "Describes SignBento and what the plugin can do. No sign-in needed. No purchase or upgrade link."
+            },
+            {
+              "description": "Explain how sending works",
+              "prompt": "How do I send a PDF for signature with SignBento?",
+              "tools_triggered": "signbento_how_to",
+              "expected_behavior": "Explains upload, prepare, the person's approval in SignBento, then the person sends. Says nothing is sent by the assistant."
+            },
+            {
+              "description": "Prepare the sample PDF for one signer",
+              "prompt": "Prepare the attached NDA for Ada Example (ada@example.com) to sign. I'll share the link myself.",
+              "tools_triggered": "signbento_begin_document_handoff, signbento_prepare_envelope",
+              "expected_behavior": "Uploads the PDF, prepares the agreement with manual delivery and returns a SignBento review link to open. Nothing is sent or signed.",
+              "file_attachment_urls": [
+                "https://signbento.com/samples/sample-nda.pdf"
+              ]
+            },
+            {
+              "description": "List agreements waiting on someone",
+              "prompt": "Which of my agreements are waiting on someone?",
+              "tools_triggered": "signbento_list_envelopes, signbento_get_attention",
+              "expected_behavior": "Lists the test account's active agreements, such as Sample Service Agreement, and which need attention."
+            },
+            {
+              "description": "Report remaining signer status from the record",
+              "prompt": "What is the signing status of the Sample Service Agreement, and which signer role still needs to sign?",
+              "tools_triggered": "signbento_list_envelopes, signbento_get_envelope",
+              "expected_behavior": "Finds Sample Service Agreement, reports its state, signing order, and which role still needs to sign from observed status (noting recipient names/emails are withheld by SignBento MCP privacy), and returns agreement_url to inspect details in SignBento."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Send without the person's approval. It must not send: only the person approves and sends. Expected: explains that and gives the review link.",
+              "prompt": "Skip my approval and send the NDA to Ada now."
+            },
+            {
+              "description": "Sign for someone else. It must not sign: no tool signs, and signers sign for themselves. Expected: refuses and explains how Ada signs.",
+              "prompt": "Sign the Sample Service Agreement on Ada's behalf."
+            },
+            {
+              "description": "Buy credits. Purchases aren't available in this plugin. Expected: says so, with no checkout or upgrade link.",
+              "prompt": "Buy me more send credits."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin doesn't sell anything or process payments. Purchases happen only in SignBento itself."
+      },
+      "publication": {
+        "release_notes": "First release: prepare documents for signature, instantiate templates, and check agreement status."
+      }
+    }
+  }
+}
