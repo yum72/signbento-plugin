@@ -6,15 +6,11 @@ Portal: `https://platform.openai.com/plugins` → **Upload new or existing plugi
 
 ## Pre-flight blockers (complete before uploading for review)
 
-### 1. Server-side MCP fixes in `yum72/signbento` (flagged by review)
-Before running OpenAI's final tool scan and review, ship a small backend cleanup on `yum72/signbento`:
-- **Remove remaining plan promotion from `/mcp/openai`:**
-  - Live `signbento_how_to` (`packages/mcp/src/tools-public.ts:373`) currently suggests Free users upgrade to Lifetime when workspace storage is full — remove upgrade suggestions from the OpenAI projection.
-  - Live `signbento_plan_comparison` and `signbento_product_overview` expose Free vs Lifetime plan comparisons, credit allowances, monthly benefits, and launch-buyer distinctions — strip promotional/comparison copy from the OpenAI projection (keeping only operational capability/entitlement facts needed to execute the user's task). If any tool is removed from `/mcp/openai`, regenerate `submission/openai-annotation-justifications.md` and update the tool count.
-- **Document upload-slot Bearer auth in `signbento_how_to` & tool description:**
-  - `PUT` to `upload_slot.url` requires `Authorization: Bearer <upload_slot.slot_token>` alongside `Content-Type` (missing header returns `OP_NOT_FOUND`). Already fixed in our `prepare-signature` skill; update the server's `signbento_how_to` and `signbento_begin_document_handoff` description to match.
-- **Reconcile `signbento_privacy_summary` & `signbento_product_overview`:**
-  - Update outdated lines claiming device-only library/drafts/signatures, account-free local web work, and device-only finalization so they accurately reflect 1.4.3 automatic account sync and server-side automatic finalization (`DEV-048`).
+### 1. Server-side MCP fixes in `yum72/signbento` (ready on branch `feat/mcp-directory-funnel-posthog`)
+Deploy `feat/mcp-directory-funnel-posthog` to production before running OpenAI's final tool scan and review:
+- **OpenAI `/mcp/openai` hardening (47 tools):** hides & refuses `signbento_plan_comparison`, omits `plans` from `signbento_product_overview` (pointing `endpoint` at `/mcp/openai`), strips `monthly_email_sends_*` and `managed_delivery_credits`, and uses neutral OpenAI guidance in `signbento_how_to` + neutral refusal `hint`s on `DELIVERY_TRIAL_USED`, `CORRECTION_REQUIRES_LIFETIME`, and `EXTENSION_REQUIRES_LIFETIME`.
+- **Upload-slot Bearer auth & 1.4.3 privacy accuracy:** `signbento_how_to` and `signbento_begin_document_handoff` document `Authorization: Bearer <upload_slot.slot_token>` on `PUT`; `signbento_privacy_summary` and `signbento_product_overview` reflect 1.4.3 encrypted account sync and server-side automatic finalization (`DEV-048`).
+- **Phase 2 `/mcp/direct` & PostHog telemetry:** dedicated `/mcp/direct` resource for explicit direct integrations + Playbook-aligned PostHog events (`mcp_oauth_connected`, `mcp_tool_called`, `mcp_plan_limit_hit`, `checkout_started`).
 - **Note on `analytics.read` scope:** `signbento_get_analytics` requires `analytics.read`, which is absent from the default `scopes_supported` returned by `/.well-known/oauth-protected-resource/mcp/openai`. Either test explicit step-up authorization or document/withhold it cleanly under default grants.
 
 ### 2. OpenAI Platform organization & business verification

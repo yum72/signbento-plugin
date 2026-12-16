@@ -1,8 +1,3 @@
-# Annotation justifications for the OpenAI portal
-
-Generated from the side-effect registry for the tools the OpenAI adapter serves. Regenerate from the deployed commit before filing:
-`pnpm --filter @signbento/mcp exec tsx src/openai-justifications-cli.ts`
-
 ### `signbento_how_to`
 
 - Why: Returns the call order and inputs for the main workflows; changes nothing.
@@ -13,13 +8,6 @@ Generated from the side-effect registry for the tools the OpenAI adapter serves.
 ### `signbento_product_overview`
 
 - Why: Describes the product and its two plans; changes nothing.
-- `readOnlyHint: true`: It only reads and changes nothing.
-- `destructiveHint: false`: It ends or overwrites nothing the person already has.
-- `openWorldHint: false`: Its effect stays inside SignBento’s own records for this account.
-
-### `signbento_plan_comparison`
-
-- Why: Describes the two plans and their published limits; changes nothing.
 - `readOnlyHint: true`: It only reads and changes nothing.
 - `destructiveHint: false`: It ends or overwrites nothing the person already has.
 - `openWorldHint: false`: Its effect stays inside SignBento’s own records for this account.
@@ -194,7 +182,7 @@ Generated from the side-effect registry for the tools the OpenAI adapter serves.
 
 ### `signbento_commit_resend`
 
-- Why: Applies the approved resend within the registered resend caps: queues a managed email resend (delivery outcome unknown) or reveals a manual signing link.
+- Why: Queues an approved managed resend (delivery outcome unknown) or reveals a manual signing link.
 - `readOnlyHint: false`: It writes to SignBento, as the line above says.
 - `destructiveHint: false`: It ends or overwrites nothing the person already has.
 - `openWorldHint: true`: Its effect reaches past this account’s own records, as the line above says.

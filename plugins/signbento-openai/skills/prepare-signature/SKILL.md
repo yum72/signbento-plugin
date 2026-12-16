@@ -31,8 +31,8 @@ Use this whenever the account owner is the **only** signer (`signbento_prepare_e
 
 1. **Check account and choose delivery mode:** Call `signbento_get_account` first.
    - Ask the user for every recipient's name (and email address if using `MANAGED` emailed delivery).
-   - **Free plan:** use `MANUAL` by default unless the user specifically asks SignBento to email it using their free first managed send (note: Free accounts do not include automatic reminders).
-   - **Lifetime plan:** use `MANAGED` when the user wants SignBento to email signers and their account has available monthly sends or credits; if `billing_withheld` is returned on a Lifetime account, do not guess — tell the user that emailed delivery uses a monthly send first (or a delivery credit if available) and ask whether SignBento should email signers or they will share links themselves.
+   - **Free plan:** use `MANUAL` by default unless the user specifically asks SignBento to email it using their free first managed send (do not promise custom reminder schedules).
+   - **Lifetime plan:** use `MANAGED` when the user wants SignBento to email signers (if delivery counts are omitted or `billing_withheld` is present, do not guess the remaining balance — ask whether SignBento should email signers or they will share links themselves, and let SignBento check eligibility when preparing the request).
    - **Use `MANUAL`** whenever the user asks to share links themselves, when no sends remain, or when `delivery.write` is not granted. If `signbento_prepare_envelope` returns `SCOPE_REQUIRED` for `delivery.write`, offer `MANUAL` or reconnecting with email-delivery permission instead of retrying `MANAGED`.
 2. **Upload the document:** Call `signbento_begin_document_handoff` (`client_request_id`, `capability_id`, `action_ref`, `source_mode`) and `PUT` the PDF, PNG, or JPEG bytes to `upload_slot.url` with:
    - `Authorization: Bearer <upload_slot.slot_token>`

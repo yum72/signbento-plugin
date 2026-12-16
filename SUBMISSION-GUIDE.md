@@ -9,7 +9,9 @@ This playbook covers all **four** distribution channels for SignBento so users d
 | **1. Claude MCP Connector** | `https://mcp.signbento.com/mcp` | Live remote MCP server | `claude.ai/directory/manage` → *MCP connector* |
 | **2. Claude Plugin Bundle** *(paired with #1)* | `https://mcp.signbento.com/mcp` | `plugins/signbento/` in public GitHub repo | `claude.ai/directory/manage` → *Plugin bundle* |
 | **3. OpenAI Universal Plugin (ChatGPT + Codex)** | `https://mcp.signbento.com/mcp/openai` | `dist/signbento-openai-plugin.zip` (built from `plugins/signbento-openai/`) | `platform.openai.com/plugins` |
-| **4. Direct Git Marketplaces + Official MCP Registry** | `https://mcp.signbento.com/mcp` | `.claude-plugin/marketplace.json`, `.agents/plugins/marketplace.json`, `registry/server.json` | `claude plugin marketplace add`, `codex plugin marketplace add`, `mcp-publisher publish` |
+| **4. Direct Git Marketplaces + Official MCP Registry** | `https://mcp.signbento.com/mcp` (or `/mcp/direct` for direct CLI/agent integrations with opt-in user checkout) | `.claude-plugin/marketplace.json`, `.agents/plugins/marketplace.json`, `registry/server.json` | `claude plugin marketplace add`, `codex plugin marketplace add`, `mcp-publisher publish` |
+
+> **Analytics (PostHog Playbook):** SignBento's API emits server-side PostHog events under the pseudonymous `sba_...` account ID (`platform: "mcp"`, `mcp_surface`, `mcp_host`, `is_internal`): `mcp_oauth_connected`, `mcp_tool_called`, `mcp_plan_limit_hit`, and `checkout_started` (stitching directly into verified `purchase_completed` / `free_to_lifetime_converted` revenue).
 
 ## Recommended rollout order
 
