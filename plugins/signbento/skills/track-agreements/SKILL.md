@@ -40,7 +40,7 @@ Every change requires user approval on SignBento's review page:
 1. Read the current `revision` (and, for participant-specific resend or correction, `participant_id` and `capability_version`) via `signbento_get_envelope`.
    - Envelope-level actions (`void`, `expiry_extension`) need only `envelope_id` and `expected_revision`.
    - Participant-specific actions (`resend`, `correction`) require `participant_id` and `capability_version`, which are only present on agreements created through this connection; if absent, ask the user to make that participant change in SignBento.
-   - Note: `correction` and `expiry_extension` require a Lifetime account, `correction` requires at least one actually changed recipient field, and `requested_days` for `expiry_extension` is measured from the agreement's original activation date.
+   - Note: `correction` and `expiry_extension` depend on the user's current plan entitlement, `correction` requires at least one actually changed recipient field, and `requested_days` for `expiry_extension` is measured from the agreement's original activation date.
 2. Prepare the requested change (always passing a unique `client_request_id`):
    - `signbento_prepare_void` (`client_request_id`, `envelope_id`, `expected_revision`)
    - `signbento_prepare_expiry_extension` (`client_request_id`, `envelope_id`, `expected_revision`, `requested_days`)

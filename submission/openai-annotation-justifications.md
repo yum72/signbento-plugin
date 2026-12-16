@@ -1,3 +1,7 @@
+# OpenAI plugin annotation justifications
+
+Generated directly from the OpenAI plugin catalogue and side-effect registry (`pnpm --filter @signbento/mcp exec tsx src/openai-justifications-cli.ts`).
+
 ### `signbento_how_to`
 
 - Why: Returns the call order and inputs for the main workflows; changes nothing.
