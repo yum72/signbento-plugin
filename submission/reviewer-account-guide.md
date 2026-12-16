@@ -22,7 +22,7 @@ Seed these exact synthetic items on a dedicated reviewer account (using RFC 2606
    - **Title:** `Sample Freelance SOW Template`
    - **Why:** Lets reviewers test `signbento_list_templates` + `signbento_get_template` with the Templates permission enabled alongside SignBento's built-in starter agreements.
 4. **Published workspace item (1 synthetic PDF):**
-   - **Title:** `Sample Mutual NDA` (upload `https://signbento.com/samples/sample-nda.pdf` to workspace)
+   - **Title:** `Sample NDA` (upload `https://signbento.com/samples/sample-nda.pdf` to workspace)
    - **Why:** Lets reviewers test `signbento_search_workspace`, `signbento_list_workspace_items`, and `signbento_get_workspace_item`.
 5. **Sample attachment for live "prepare" test:**
    - Public URL: `https://signbento.com/samples/sample-nda.pdf` (referenced in `plugins/signbento-openai/plugin.json` positive test case #3 `file_attachment_urls`).

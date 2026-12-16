@@ -12,6 +12,7 @@ SignBento lets your AI assistant prepare documents for signature, place fields, 
   ```bash
   claude plugin marketplace add <owner>/<repo>
   claude plugin install signbento@signbento
+  # Or inside an interactive Claude Code session: /plugin install signbento@signbento
   ```
 - **Claude Code MCP only:**
   ```bash
@@ -24,6 +25,7 @@ SignBento lets your AI assistant prepare documents for signature, place fields, 
   ```bash
   codex plugin marketplace add <owner>/<repo>
   codex plugin add signbento@signbento
+  codex mcp login signbento
   ```
 - **Codex CLI MCP only:**
   ```bash
@@ -34,7 +36,8 @@ SignBento lets your AI assistant prepare documents for signature, place fields, 
 ## Repository layout
 
 - `plugins/signbento/` — Claude Plugin Bundle (`.claude-plugin/plugin.json`, `.mcp.json`, workflow `skills/`, `README.md`, `LICENSE`).
-- `plugins/signbento-openai/` — Portable Agent Plugin for ChatGPT & Codex (`plugin.json`, `mcp.json`, workflow `skills/`, `assets/`).
+- `plugins/signbento-openai/` — Portable Agent Plugin for OpenAI Portal ZIP upload (`plugin.json`, `mcp.json`, workflow `skills/`, `assets/`).
+- `plugins/signbento-codex/` — Codex CLI Git Marketplace bundle (`plugin.json`, `mcp.json` without `extensions`, workflow `skills/`, `assets/`).
 - `.claude-plugin/marketplace.json` — Claude Code marketplace catalog.
 - `.agents/plugins/marketplace.json` — Codex / ChatGPT Git marketplace catalog.
 - `registry/server.json` — Official MCP Registry (`registry.modelcontextprotocol.io`) descriptor.

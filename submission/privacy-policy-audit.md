@@ -1,13 +1,15 @@
 # SignBento Privacy Policy vs Live MCP Tool Output Audit
 
 Audited on `2026-12-16` against:
-- Live SignBento MCP server (`https://mcp.signbento.com/mcp/openai`, `yum72/signbento` `origin/main` `065dd43e`, 48 tools)
+- **Deployed production:** Live SignBento MCP server (`https://mcp.signbento.com/mcp/openai`, `yum72/signbento` `origin/main` `5a933a50`, 48 tools) and live privacy policy (`https://signbento.com/privacy`, `signbento-site` `0e9f6ed`)
+- **Reviewed candidate branches (not yet deployed):**
+  - `yum72/signbento` branch `feat/mcp-directory-funnel-posthog` (47 tools on `/mcp/openai`, neutral OpenAI copy, updated `signbento_privacy_summary` and `signbento_product_overview`)
+  - `signbento-site` branch `feat/product-terms-and-sample-nda` (full `/terms` Product Terms of Service, updated `/privacy` AI-assistant withholding & service-event disclosures, `/samples/sample-nda.pdf`)
 - Privacy classification map (`packages/mcp/src/submission.ts` → `DECLARED_FIELD_PRIVACY`)
-- Live privacy policy (`https://signbento.com/privacy`, `signbento-site` `0e9f6ed`) and updated draft on branch `feat/product-terms-and-sample-nda`
 
 ## Summary verdict
 
-**The site privacy policy aligns well with MCP read/write behavior once the updated `app/privacy/page.tsx` AI-assistant sentence is deployed, AND two server-side MCP text discrepancies + one restricted-data boundary nuance must be tracked honestly before OpenAI submission.**
+**Both candidate branches align the site privacy policy, Product Terms of Service, and MCP public tool summaries with actual 1.4.3 runtime behavior — deploy both candidate branches before submitting to OpenAI or Anthropic, and confirm the two remaining policy decisions below before signing OpenAI's attestations.**
 
 ## Sensitive field class mapping
 
@@ -31,11 +33,13 @@ Audited on `2026-12-16` against:
 | Restricted data (PCI, PHI, SSNs, credentials) | **Partial / boundary-enforced** | Cards are handled exclusively by Stripe/Apple/Google, and `services/api/src/mcp/prefill.ts` blocks sensitive identity numbers and credentials on **prefill**. However, SignBento does **not** run general DLP scanning across arbitrary uploaded PDFs, template inputs, workspace files, or free text. Skills (`prepare-signature`, `use-templates`) and Terms (§7) explicitly prohibit submitting restricted data through AI connections; verify whether additional input guardrails are needed before signing OpenAI's attestation. |
 | No conversation harvesting | **Pass** | SignBento never reads host chat history, memory, or unrelated uploaded files |
 
-## Open discrepancies to fix in `yum72/signbento` server responses
+## Server response discrepancies (fixed in candidate branch, pending deploy)
 
-1. **`signbento_privacy_summary` (`packages/mcp/src/tools-public.ts:721–749`):** Currently describes drafts, signatures, and the working library as device-only, which contradicts production 1.4.3 automatic account sync (accurately disclosed in `signbento.com/privacy`). Update the tool response to match `signbento.com/privacy`.
-2. **`signbento_product_overview` (`packages/mcp/src/tools-public.ts`):** Currently claims account-free local work and device-only finalization, whereas production web requires sign-in and 1.4.3 supports server-side automatic finalization (`DEV-048`, with device fallback for very large files). Update the tool response to match production 1.4.3.
+1. **`signbento_privacy_summary` (`packages/mcp/src/tools-public.ts`):** Live production still describes drafts, signatures, and the working library as device-only; **fixed on `feat/mcp-directory-funnel-posthog`** to match production 1.4.3 encrypted account sync and `signbento.com/privacy`.
+2. **`signbento_product_overview` (`packages/mcp/src/tools-public.ts`):** Live production still claims account-free local work, device-only finalization, and includes plan/launch copy on `/mcp/openai`; **fixed on `feat/mcp-directory-funnel-posthog`** to match 1.4.3 signed-in web + server-side automatic finalization and omit plans/commerce copy on `/mcp/openai`.
 
-## Open policy decision for Hamza / Bilal
+## Open policy decisions for Hamza / Bilal (before portal submission)
 
-- **18+ wording vs OpenAI's 13–17 general-audience rule:** `app/privacy/page.tsx` states *"SignBento is for people aged 18 and over"* while `app/terms/page.tsx` explains legal contracting capacity (typically 18+ for account holders/senders). OpenAI's Plugin Guidelines ask for general-audience suitability (ages 13–17, no mature/18+ experiences). Reconcile the Privacy wording with Terms (or confirm legal stance with Bilal) and keep ready to explain to OpenAI review that SignBento has no mature content.
+- **18+ wording vs OpenAI's 13–17 general-audience rule:** Both `app/privacy/page.tsx` and `app/terms/page.tsx` on `feat/product-terms-and-sample-nda` state 18+ for account holders/senders (legal contracting capacity). OpenAI's Plugin Guidelines ask for general-audience suitability (ages 13–17, no mature/18+ experiences); confirm this legal stance with Bilal and be ready to clarify to OpenAI review that SignBento contains no mature content.
+- **Per-account MCP analytics control (OpenAI §4.3):** MCP PostHog telemetry is gated **off by default** (`ANALYTICS_MCP_EVENTS=on` required) on `feat/mcp-directory-funnel-posthog`; confirm whether to add a per-account analytics opt-out toggle before enabling it in production.
+- **Restricted-data attestation scope (OpenAI §5):** Terms (§7) and all plugin skills explicitly prohibit PCI, PHI, government IDs, and authentication credentials via AI connections, and `prefill.ts` blocks sensitive IDs/credentials on prefill; confirm whether any additional server-side input guardrails are needed before signing OpenAI's attestation.

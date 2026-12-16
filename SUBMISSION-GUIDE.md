@@ -9,7 +9,9 @@ This playbook covers all **four** distribution channels for SignBento so users d
 | **1. Claude MCP Connector** | `https://mcp.signbento.com/mcp` | Live remote MCP server | `claude.ai/directory/manage` → *MCP connector* |
 | **2. Claude Plugin Bundle** *(paired with #1)* | `https://mcp.signbento.com/mcp` | `plugins/signbento/` in public GitHub repo | `claude.ai/directory/manage` → *Plugin bundle* |
 | **3. OpenAI Universal Plugin (ChatGPT + Codex)** | `https://mcp.signbento.com/mcp/openai` | `dist/signbento-openai-plugin.zip` (built from `plugins/signbento-openai/`) | `platform.openai.com/plugins` |
-| **4. Direct Git Marketplaces + Official MCP Registry** | `https://mcp.signbento.com/mcp` | `.claude-plugin/marketplace.json`, `.agents/plugins/marketplace.json`, `registry/server.json` | `claude plugin marketplace add`, `codex plugin marketplace add`, `mcp-publisher publish` |
+| **4a. Claude Code Git Marketplace** | `https://mcp.signbento.com/mcp` | `.claude-plugin/marketplace.json` → `plugins/signbento/` | `claude plugin marketplace add` → `claude plugin install signbento@signbento` |
+| **4b. Codex CLI Git Marketplace** | `https://mcp.signbento.com/mcp/openai` | `.agents/plugins/marketplace.json` → `plugins/signbento-codex/` | `codex plugin marketplace add` → `codex plugin add signbento@signbento` → `codex mcp login signbento` |
+| **4c. Official MCP Registry** | `https://mcp.signbento.com/mcp` | `registry/server.json` | `mcp-publisher publish` |
 
 ## Recommended rollout order
 
