@@ -10,7 +10,7 @@ SignBento lets your AI assistant prepare documents for signature, place fields, 
 - **Claude Directory / Marketplace:** Search **SignBento** under **Customize → Connectors** or **Plugins** once listed.
 - **Claude Code marketplace (direct from GitHub):**
   ```bash
-  claude plugin marketplace add <owner>/<repo>
+  claude plugin marketplace add yum72/signbento-plugin
   claude plugin install signbento@signbento
   # Or inside an interactive Claude Code session: /plugin install signbento@signbento
   ```
@@ -23,7 +23,7 @@ SignBento lets your AI assistant prepare documents for signature, place fields, 
 - **ChatGPT / Codex Plugin Directory:** Search **SignBento** in the Plugins Directory once listed.
 - **Codex marketplace (direct from GitHub):**
   ```bash
-  codex plugin marketplace add <owner>/<repo>
+  codex plugin marketplace add yum72/signbento-plugin
   codex plugin add signbento@signbento
   codex mcp login signbento
   ```

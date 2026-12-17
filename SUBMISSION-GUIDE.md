@@ -26,12 +26,12 @@ This playbook covers all **four** distribution channels for SignBento so users d
 4. Test locally in Claude Code & Codex before pushing publicly (see **Local Testing** below).
 
 ### Phase B — Publish the lightweight plugin repo to GitHub
-1. Create a public GitHub repository (e.g. `yum72/signbento-plugin` or under an `instadyn` org — contains zero app source code and zero secrets).
-2. Replace `<owner>/<repo>` placeholders in `README.md` (and `registry/server.json` if using `io.github.<owner>/signbento`), verify `node scripts/validate-all.mjs`, commit, and push `main`.
+1. Public GitHub repository: `https://github.com/yum72/signbento-plugin` (contains zero app source code and zero secrets).
+2. Verify `node scripts/validate-all.mjs` before pushing updates to `main`.
    - Note: `dist/` is gitignored so no `.zip` is ever committed into the repo.
 3. Immediately available for direct CLI installs:
-   - Claude Code: `claude plugin marketplace add <owner>/<repo>` → `claude plugin install signbento@signbento`
-   - Codex: `codex plugin marketplace add <owner>/<repo>` → `codex plugin add signbento@signbento`
+   - Claude Code: `claude plugin marketplace add yum72/signbento-plugin` → `claude plugin install signbento@signbento`
+   - Codex: `codex plugin marketplace add yum72/signbento-plugin` → `codex plugin add signbento@signbento` → `codex mcp login signbento`
 
 ### Phase C — Submit to Claude (fastest path to live listing)
 1. **MCP Connector first:** Follow [submission/claude-connector-kit.md](submission/claude-connector-kit.md) at `https://claude.ai/directory/manage` → **Submit new → MCP connector**.

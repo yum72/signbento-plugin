@@ -78,6 +78,6 @@ Output: `dist/signbento-openai-plugin.zip` (must include `mcp.json` on the **ini
 ## Immediate Codex Git Marketplace distribution (works as soon as repo is pushed)
 
 ```bash
-codex plugin marketplace add <owner>/<repo>
+codex plugin marketplace add yum72/signbento-plugin
 codex plugin add signbento@signbento
 ```
