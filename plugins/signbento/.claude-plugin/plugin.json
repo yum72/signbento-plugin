@@ -1,14 +1,15 @@
 {
   "name": "signbento",
   "displayName": "SignBento",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Prepare documents for signature, track agreements waiting on signers, and start from templates using SignBento. You review, approve, and send in SignBento.",
   "author": {
     "name": "Instadyn LLC",
     "url": "https://signbento.com"
   },
   "homepage": "https://signbento.com/connect/mcp",
-  "icon": "./assets/logo.png",
+  "repository": "https://github.com/yum72/signbento-plugin",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://signbento.com/connect/mcp",
   "supportUrl": "https://signbento.com/support",
   "privacyPolicyUrl": "https://signbento.com/privacy",

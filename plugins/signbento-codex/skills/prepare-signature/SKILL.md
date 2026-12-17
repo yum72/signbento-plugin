@@ -10,7 +10,7 @@ Use SignBento's MCP tools to prepare agreements for signature while keeping ever
 ## Core safety rules
 
 - Call `signbento_how_to` first if you need exact current parameter shapes or error details.
-- **Connecting & auth:** If a SignBento plugin server shows as needing authentication, search your available/deferred tools for an already-connected SignBento connector before asking the user to sign in. When sign-in is genuinely needed in Codex CLI, tell the user to run `codex mcp login signbento`; in Claude Code, tell them to run `/mcp`.
+- **Connecting & auth:** If a SignBento plugin server shows as needing authentication, search your available/deferred tools for an already-connected SignBento connector before asking the user to sign in. When sign-in is genuinely needed, ask the user to connect or sign in to SignBento through their assistant's MCP settings.
 - **Never** send, finalize, or sign on anyone's behalf. Every send requires the user to open SignBento's `review_url`, inspect the document and fields, approve, and finish sending in SignBento.
 - **Show trusted SignBento user-action links only:** always show `url` (self-sign or manual-upload handoff), `review_url`, `agreement_url`, and signing links (when the user requests manual links) as plain clickable links. **Never** display `upload_slot.url` or `upload_slot.slot_token`, and never place `slot_token` in a URL.
 - **Restricted data boundary:** never upload, pre-fill, or enter government identifiers (such as SSNs or passport numbers), payment-card numbers (PCI), protected health information (PHI), or authentication credentials/secrets in uploaded files, template fields, or free text.

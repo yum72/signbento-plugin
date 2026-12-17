@@ -9,7 +9,7 @@ Use SignBento's template tools to select a starter agreement or saved template, 
 
 ## Core safety rules
 
-- **Connecting & auth:** If a SignBento plugin server shows as needing authentication, search your available/deferred tools for an already-connected SignBento connector before asking the user to sign in. When sign-in is genuinely needed in Codex CLI, tell the user to run `codex mcp login signbento`; in Claude Code, tell them to run `/mcp`.
+- **Connecting & auth:** If a SignBento plugin server shows as needing authentication, search your available/deferred tools for an already-connected SignBento connector before asking the user to sign in. When sign-in is genuinely needed, ask the user to connect or sign in to SignBento through their assistant's MCP settings.
 - **Never invent values:** Every name, date, amount, address, email, or clause choice must come explicitly from the user.
 - **Not legal advice — user-selected wording only:** Show the template's notice word for word. Explain factually what a starter template's text says and what each clause option changes, without advising which legal option to choose or drafting legal advice. Where a legal document is being prepared for others to sign, remind the user to review the complete document carefully (and consult a qualified professional if needed) and note transparently when AI assisted in preparation.
 - **Restricted data boundary:** never enter government identifiers (such as SSNs or passport numbers), payment-card numbers (PCI), protected health information (PHI), or credentials/secrets into template fields or free text.

@@ -6,7 +6,7 @@ SignBento connects Claude to your SignBento account through the remote SignBento
 
 ## Use it
 
-1. Install from the SignBento marketplace (`/plugin install signbento@signbento`) or Claude Plugins Directory, then connect your SignBento account when prompted (OAuth sign-in, no API key required).
+1. Connect your SignBento account when prompted (OAuth sign-in, no API key required).
 2. Ask Claude to prepare a PDF or image for signature, sign a document yourself, check which agreements are waiting on someone, or fill in a starter or saved template.
 3. Open the SignBento review link Claude returns to inspect the document, verify fields and recipients, and approve or send it yourself.
 
