@@ -3,8 +3,25 @@
   "name": "com.signbento/signbento",
   "title": "SignBento",
   "description": "Prepare documents for signature, track signers, and manage agreements with human approval.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "websiteUrl": "https://signbento.com/connect/mcp",
+  "repository": {
+    "url": "https://github.com/yum72/signbento-plugin",
+    "source": "github",
+    "id": "1500871658"
+  },
+  "icons": [
+    {
+      "src": "https://signbento.com/icon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    },
+    {
+      "src": "https://signbento.com/apple-icon.png",
+      "mimeType": "image/png",
+      "sizes": ["180x180"]
+    }
+  ],
   "remotes": [
     {
       "type": "streamable-http",
