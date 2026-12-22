@@ -32,7 +32,7 @@ Use SignBento's read and review-gated change tools to report accurate agreement 
 3. To decline a received agreement (only when the user explicitly asks, since declining ends the agreement for everyone and cannot be undone):
    - Call `signbento_prepare_decline` with a unique `client_request_id`, `envelope_id`, `expected_revision`, and optional `reason`.
    - Show `review_url` as a clickable link for the user to approve in SignBento.
-   - Poll `signbento_get_review_status` (stopping on any terminal state: `approved`, `rejected`, `expired`, `invalidated`, `committed` — no unbounded polling).
+   - Poll `signbento_get_review_status` (stopping on any terminal state: `APPROVED`, `REJECTED`, `EXPIRED`, `INVALIDATED`, `COMMITTED` — no unbounded polling).
    - After approval, call `signbento_commit_decline` with `client_request_id`, `review_id`, and the site-issued `review_token`.
 
 ## Changing a sent agreement (void, extend deadline, resend, or correct)
@@ -49,5 +49,5 @@ Every change requires user approval on SignBento's review page:
    - `signbento_prepare_resend` (`client_request_id`, `envelope_id`, `recipient_id`, `expected_capability_version`)
    - `signbento_prepare_correction` (`client_request_id`, `envelope_id`, `recipient_id`, `expected_capability_version`, plus the updated field)
 3. Show `review_url` as a clickable link so the user can review and approve the change in SignBento.
-4. Poll `signbento_get_review_status` with `review_id` only until a terminal state (`approved`, `rejected`, `expired`, `invalidated`, `committed`), stopping immediately if rejected, expired, or invalidated.
+4. Poll `signbento_get_review_status` with `review_id` only until a terminal state (`APPROVED`, `REJECTED`, `EXPIRED`, `INVALIDATED`, `COMMITTED`), stopping immediately if rejected, expired, or invalidated.
 5. Once approved, call the matching `signbento_commit_*` tool with `client_request_id`, `review_id`, and the site-issued `review_token`.

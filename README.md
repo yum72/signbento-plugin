@@ -7,7 +7,7 @@ SignBento lets your AI assistant prepare documents for signature, place fields, 
 ## Install
 
 ### Claude (claude.ai, Desktop, Mobile, Cowork, Claude Code)
-- **Claude Directory / Marketplace:** Search **SignBento** under **Customize → Connectors** or **Plugins** once listed.
+- **Claude Directory / Marketplace:** Search **SignBento** under **Customize → Connectors** or **Plugins**.
 - **Claude Code marketplace (direct from GitHub):**
   ```bash
   claude plugin marketplace add yum72/signbento-plugin

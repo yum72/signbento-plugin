@@ -1,7 +1,7 @@
 {
   "name": "signbento",
   "displayName": "SignBento",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Prepare documents for signature, track agreements waiting on signers, and start from templates using SignBento. You review, approve, and send in SignBento.",
   "author": {
     "name": "Instadyn LLC",

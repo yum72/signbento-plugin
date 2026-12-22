@@ -18,7 +18,7 @@ Use SignBento's template tools to select a starter agreement or saved template, 
 
 ## Required permissions
 
-Using templates end to end requires `templates.read`, `agreements.write`, and (if using emailed `MANAGED` delivery) `delivery.write`. If `SCOPE_REQUIRED` is returned, inform the user which permission is missing and offer `MANUAL` delivery (for missing `delivery.write`) or reconnecting with the needed scope enabled.
+Using templates end to end requires `templates.read`, `workspace.write`, `agreements.write`, and (if using emailed `MANAGED` delivery) `delivery.write`. If `SCOPE_REQUIRED` is returned, inform the user which permission is missing and offer `MANUAL` delivery (for missing `delivery.write`) or reconnecting with the needed scope enabled.
 
 ## Steps
 
@@ -32,7 +32,7 @@ Using templates end to end requires `templates.read`, `agreements.write`, and (i
 4. Call `signbento_get_account` to pick `MANAGED` vs `MANUAL` delivery (following `prepare-signature` delivery rules), and ask for recipient emails if using `MANAGED` delivery.
 5. Call `signbento_instantiate_template` with:
    - `client_request_id`, `template_id`, collected preparer values and choices
-   - `participants`, `delivery_mode`, `routing`, sender signing order (and conditional sender role/name when the sender signs), and `save_completed_copy: false`
+   - `participants`, `delivery_mode`, `routing_mode` (`PARALLEL` or `SEQUENTIAL`), `sender_order` (`BEFORE` or `AFTER`, always required), `sender_role_id` and `sender_name` (only when the sender signs), and `save_completed_copy: false`
 6. Show the returned `review_url` as a clickable link so the user can inspect the full generated document and approve it in SignBento.
-7. Poll `signbento_get_review_status` with `review_id` until a terminal state (`approved`, `rejected`, `expired`, `invalidated`, `committed` — stop immediately on non-approved terminal states; never poll unboundedly).
+7. Poll `signbento_get_review_status` with `review_id` until a terminal state (`APPROVED`, `REJECTED`, `EXPIRED`, `INVALIDATED`, `COMMITTED` — stop immediately on non-approved terminal states; never poll unboundedly).
 8. Once approved with `review_token`, call `signbento_commit_envelope` (`client_request_id`, `review_id`, `review_token`) and show the returned browser continuation link so the user completes sending/activation in SignBento. For `MANUAL` delivery, after browser activation completes, call `signbento_commit_manual_share` (`client_request_id`, `review_id`) to reveal signing links.
